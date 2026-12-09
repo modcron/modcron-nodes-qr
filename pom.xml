@@ -5,7 +5,7 @@
   <groupId>com.modcron</groupId>
   <!-- The plugin id (Modcron-Plugin-Id) is this artifact id: permanent. -->
   <artifactId>modcron-nodes-qr</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1-SNAPSHOT</version>
   <name>Modcron QR code nodes</name>
   <description>QR code nodes for Modcron: QR Make writes a QR code as a PNG or SVG picture, and QR Read decodes the QR codes (and, if asked, bar codes) in a PNG or JPEG picture.</description>
   <url>https://github.com/modcron/modcron-nodes-qr</url>
