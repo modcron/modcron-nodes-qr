@@ -71,7 +71,7 @@ public final class TwoAtTheLimit {
     boolean ok = true;
     try (SmallServer server =
         SmallServer.start(QrMake.class, QrRead.class, Source.class, Words.class)) {
-      System.out.println("Working memory: " + (server.workBytes() >> 20) + " MiB");
+      System.out.println("Working memory: " + (server.workBytes() >> 20) + " MB");
       List<String[]> cases =
           List.of(
               new String[] {"A", "pic4", "qr-read", "{}"},
