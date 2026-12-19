@@ -34,7 +34,7 @@ Plain ASCII text is stored as it is; anything else is stored as UTF-8 and marked
 |---|---|---|
 | Attachment name | empty | The attachment to read. Empty: the first attachment that is a PNG or JPEG, found by its contents rather than its name. |
 | Also try 1D barcodes | off | Adds EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, Code 128, ITF and Codabar, upright or on their side. One barcode is read for each picture; every QR code is read. |
-| Largest picture (MiB) | 8 | The largest picture file, 1 to 32. |
+| Largest picture (MB) | 8 | The largest picture file, 1 to 32. |
 | Most megapixels | 4 | The most pixels (width times height), in millions, 1 to 20. No side may pass 16,384. |
 | Result path | `payload.qr` | Where the result is written. |
 

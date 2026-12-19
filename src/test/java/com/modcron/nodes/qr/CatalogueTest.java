@@ -63,7 +63,7 @@ class CatalogueTest {
     assertThat(format.options()).containsExactly("png", "svg");
     NodeTypeInfo read = load().stream().filter(t -> t.id().equals("qr-read")).findFirst().get();
     assertThat(read.fields().stream().map(f -> f.label()))
-        .contains("Also try 1D barcodes", "Largest picture (MiB)", "Most megapixels");
+        .contains("Also try 1D barcodes", "Largest picture (MB)", "Most megapixels");
   }
 
   @Test
@@ -80,5 +80,27 @@ class CatalogueTest {
     assertThat(make.validate(same, null)).extracting(Problem::field).containsExactly("background");
     var bad = Configs.build(QrMake.Config.class, Map.of("size", 0, "margin", 99, "text", "{{payload.", "resultPath", "payload..x"));
     assertThat(make.validate(bad, null)).extracting(Problem::field).contains("size", "margin", "resultPath");
+  }
+
+  @Test
+  void sizesAreSaidInMbAndKbNeverMibOrKib() {
+    for (NodeTypeInfo t : load()) {
+      org.assertj.core.api.Assertions.assertThat(String.valueOf(t.description()))
+          .as(t.id())
+          .doesNotContainPattern("[KMG]iB");
+      unitsOf(t.id(), t.fields());
+    }
+  }
+
+  private static void unitsOf(String where, java.util.List<com.modcron.engine.FieldInfo> fields) {
+    if (fields == null) {
+      return;
+    }
+    for (var f : fields) {
+      org.assertj.core.api.Assertions.assertThat(f.label() + " / " + f.help())
+          .as(where + "." + f.name())
+          .doesNotContainPattern("[KMG]iB");
+      unitsOf(where + "." + f.name(), f.fields());
+    }
   }
 }

@@ -13,8 +13,8 @@ final class Sizes {
   /** 512 bytes, 64 KiB, 16 MiB: whole numbers without a fraction. */
   static String bytes(long n) {
     if (n < KIB) return n + (n == 1 ? " byte" : " bytes");
-    if (n < MIB) return unit(n, KIB, "KiB");
-    return unit(n, MIB, "MiB");
+    if (n < MIB) return unit(n, KIB, "KB");
+    return unit(n, MIB, "MB");
   }
 
   private static String unit(long n, long size, String name) {

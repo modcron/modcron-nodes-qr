@@ -201,7 +201,7 @@ class QrReadTest {
     byte[] png = Pics.write(img, "png");
     assertThat(png.length).isGreaterThan(1024 * 1024);
     String what = refusal(Map.of("maxMib", 1), "n.png", "image/png", png);
-    assertThat(what).contains("larger than Largest picture (1 MiB)").contains("up to 32");
+    assertThat(what).contains("larger than Largest picture (1 MB)").contains("up to 32");
   }
 
   @Test

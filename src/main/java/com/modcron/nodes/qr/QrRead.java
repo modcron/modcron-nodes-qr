@@ -60,7 +60,7 @@ import tools.jackson.databind.node.ObjectNode;
             + " are tried. Also try 1D barcodes adds the common barcodes (EAN, UPC, Code 39, 93 and"
             + " 128, ITF, Codabar), upright or on their side, one barcode to a picture; format says which kind"
             + " was read."
-            + " Limits: the picture file is at most Largest picture (8 MiB by default, up to 32),"
+            + " Limits: the picture file is at most Largest picture (8 MB by default, up to 32),"
             + " and it has at most Most megapixels (4 by default, up to 20) and 16,384 pixels on a"
             + " side, which is read from its header before it is decoded. Goes to the error output in"
             + " words, with the message unchanged: no attachment, or none of the name given; an"
@@ -114,11 +114,11 @@ public class QrRead implements ProcessNode<QrRead.Config> {
                       + " tried. Off: only QR codes.")
           Boolean barcodes,
       @Field(
-              label = "Largest picture (MiB)",
+              label = "Largest picture (MB)",
               kind = FieldKind.NUMBER,
               defaultValue = "8",
               help =
-                  "The largest picture file read, in MiB, 1 to 32. A larger one goes to the error"
+                  "The largest picture file read, in MB, 1 to 32. A larger one goes to the error"
                       + " output without being decoded.")
           Integer maxMib,
       @Field(
@@ -150,7 +150,7 @@ public class QrRead implements ProcessNode<QrRead.Config> {
     int maxMp = c.maxMegapixels() == null ? DEFAULT_MEGAPIXELS : c.maxMegapixels();
     boolean barcodes = c.barcodes() != null && c.barcodes();
     if (maxMib < 1 || maxMib > HARD_MAX_MIB)
-      throw new NodeError("Largest picture is " + maxMib + " MiB: it must be from 1 to " + HARD_MAX_MIB + ".");
+      throw new NodeError("Largest picture is " + maxMib + " MB: it must be from 1 to " + HARD_MAX_MIB + ".");
     if (maxMp < 1 || maxMp > HARD_MAX_MEGAPIXELS)
       throw new NodeError(
           "Most megapixels is " + maxMp + ": it must be from 1 to " + HARD_MAX_MEGAPIXELS + ".");
@@ -165,9 +165,9 @@ public class QrRead implements ProcessNode<QrRead.Config> {
               + Sizes.bytes(picture.size())
               + ", larger than Largest picture ("
               + maxMib
-              + " MiB). Raise that setting (up to "
+              + " MB). Raise that setting (up to "
               + HARD_MAX_MIB
-              + " MiB) or send a smaller picture.");
+              + " MB) or send a smaller picture.");
     byte[] bytes = picture.bytesDoNotModify();
     String kind = kind(bytes);
     if (kind == null)
@@ -404,7 +404,7 @@ public class QrRead implements ProcessNode<QrRead.Config> {
   public List<Problem> validate(Config c, DraftView draft) {
     List<Problem> problems = new ArrayList<>();
     if (c.maxMib() != null && (c.maxMib() < 1 || c.maxMib() > HARD_MAX_MIB))
-      problems.add(Problem.error("maxMib", "Largest picture must be from 1 to " + HARD_MAX_MIB + " MiB."));
+      problems.add(Problem.error("maxMib", "Largest picture must be from 1 to " + HARD_MAX_MIB + " MB."));
     if (c.maxMegapixels() != null && (c.maxMegapixels() < 1 || c.maxMegapixels() > HARD_MAX_MEGAPIXELS))
       problems.add(
           Problem.error("maxMegapixels", "Most megapixels must be from 1 to " + HARD_MAX_MEGAPIXELS + "."));
