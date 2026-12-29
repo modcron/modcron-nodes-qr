@@ -5,7 +5,7 @@ This product is a plugin for Modcron and is licensed under the Apache License, V
 
 Bundled in the plugin jar (shaded in and relocated to com.modcron.nodes.qr.zxing):
 
-  ZXing core 3.5.4 (com.google.zxing:core)
+  ZXing core 3.6.0 (com.google.zxing:core)
     Copyright 2007 ZXing authors. Apache License 2.0; the licence text is in META-INF/LICENSES/ZXing-Apache-2.0.txt.
     https://github.com/zxing/zxing
     ZXing publishes no NOTICE file, so there is no further notice text to pass on.

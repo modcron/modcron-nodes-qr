@@ -42,7 +42,7 @@ class QrJarIT {
           .contains("Version 2.0, January 2004");
       assertThat(text(j, "META-INF/NOTICE"))
           .contains("Luumo Factory Limited")
-          .contains("ZXing core 3.5.4")
+          .contains("ZXing core 3.6.0")
           .contains("Apache License 2.0")
           .contains("META-INF/LICENSES/ZXing-Apache-2.0.txt");
     }
