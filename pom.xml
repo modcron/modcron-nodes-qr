@@ -141,7 +141,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <argLine>-Djdk.http.auth.tunneling.disabledSchemes=none</argLine>
         </configuration>
@@ -150,7 +150,7 @@
         <!-- Checks the built jar itself (the *JarIT tests), after the package phase. -->
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <executions>
           <execution>
             <goals><goal>integration-test</goal><goal>verify</goal></goals>
