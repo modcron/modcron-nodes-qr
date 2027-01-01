@@ -257,7 +257,7 @@ public class QrRead implements ProcessNode<QrRead.Config> {
     }
   }
 
-  // ------------------------------------------------------------------ the picture
+  // the picture
 
   private static Attachment pick(Message in, String template) throws NodeError {
     Map<String, Attachment> all = in.attachments();
@@ -354,7 +354,7 @@ public class QrRead implements ProcessNode<QrRead.Config> {
     return m == null || m.isBlank() ? e.getClass().getSimpleName() : m;
   }
 
-  // ------------------------------------------------------------------ the codes
+  // the codes
 
   static List<Code> decode(LuminanceSource source, boolean barcodes) {
     Map<DecodeHintType, Object> hints = new EnumMap<>(DecodeHintType.class);
@@ -398,7 +398,7 @@ public class QrRead implements ProcessNode<QrRead.Config> {
     return new Code(r.getText(), r.getBarcodeFormat().name(), x, y);
   }
 
-  // ------------------------------------------------------------------ the form
+  // the form
 
   @Override
   public List<Problem> validate(Config c, DraftView draft) {

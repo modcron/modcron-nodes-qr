@@ -174,7 +174,7 @@ class QrReadTest {
     }
   }
 
-  // ---- refusals, in words
+  // refusals, in words
 
   @Test
   void noAttachmentOrTheWrongNameOrTheWrongKindIsRefusedInWords() {

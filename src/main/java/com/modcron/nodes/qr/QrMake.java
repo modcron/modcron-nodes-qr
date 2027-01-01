@@ -238,7 +238,7 @@ public class QrMake implements ProcessNode<QrMake.Config> {
     return Outputs.to("out", out);
   }
 
-  // ------------------------------------------------------------------ the code
+  // the code
 
   static QRCode encode(String text, ErrorCorrectionLevel level) throws NodeError {
     Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
@@ -271,7 +271,7 @@ public class QrMake implements ProcessNode<QrMake.Config> {
     };
   }
 
-  // ------------------------------------------------------------------ the pictures
+  // the pictures
 
   /** A PNG with two colours and one bit for each pixel. */
   static byte[] png(ByteMatrix modules, int margin, int size, int scale, int dark, int light)
@@ -351,7 +351,7 @@ public class QrMake implements ProcessNode<QrMake.Config> {
     return s.toString().getBytes(StandardCharsets.UTF_8);
   }
 
-  // ------------------------------------------------------------------ settings
+  // settings
 
   static ErrorCorrectionLevel level(String name) throws NodeError {
     String n = name == null || name.isBlank() ? "M" : name.trim().toUpperCase(Locale.ROOT);

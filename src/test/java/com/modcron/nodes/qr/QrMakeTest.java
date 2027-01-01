@@ -146,7 +146,7 @@ class QrMakeTest {
     assertThat(simulated).isEqualTo(real);
   }
 
-  // ---- refusals, in words, with the message unchanged
+  // refusals, in words, with the message unchanged
 
   private static String refusal(Map<String, ?> config, String payload) {
     try (NodeHarness h = make(config)) {
