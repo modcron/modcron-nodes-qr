@@ -17,7 +17,7 @@ import java.util.Map;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
- * The limit test's work, run by {@link LimitTest} in a JVM of its own at 128 MB, the smallest
+ * The limit test's work, run by {@link LimitTest} in a JVM of its own at 128 MB, a small
  * server: in a real engine with working memory sized as a server sizes it ({@link SmallServer}),
  * all at once: QR Read of a 4 megapixel picture at its defaults, QR Read of the same with 1D
  * barcodes on, QR Make at its largest (4,096 pixels), and QR Read of a 20 megapixel picture, the

@@ -7,7 +7,7 @@ import com.modcron.kit.testing.SmallHeap;
 import org.junit.jupiter.api.Test;
 
 /**
- * The limit test: on the smallest server (a 128 MB heap, working memory as a server sizes it), QR
+ * The limit test: on a small server (a 128 MB heap, working memory as a server sizes it), QR
  * Read at the largest picture its settings allow and QR Make at its largest, at once, end in a
  * result or a refusal in words about memory, never an exit.
  */
